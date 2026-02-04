@@ -1,0 +1,18 @@
+[gd_scene load_steps=4 format=3 uid="uid://cbj610hq5a7j"]
+
+[ext_resource type="Texture2D" uid="uid://dyln55lackae6" path="res://Assets/Ball.png" id="1_7pcn7"]
+[ext_resource type="Script" uid="uid://bdo38frl3lno4" path="res://Level/Ball/ball.gd" id="1_tr587"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_tr587"]
+radius = 16.0
+
+[node name="Ball" type="RigidBody2D" groups=["BallGroup"]]
+position = Vector2(611, 361)
+script = ExtResource("1_tr587")
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="." groups=["BallGroup"]]
+texture = ExtResource("1_7pcn7")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_tr587")

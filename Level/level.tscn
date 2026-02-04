@@ -1,0 +1,85 @@
+[gd_scene load_steps=9 format=3 uid="uid://l5yvxyhtc1lq"]
+
+[ext_resource type="Script" uid="uid://dbiu0dte07a5v" path="res://Level/level.gd" id="1_52x1o"]
+[ext_resource type="PackedScene" uid="uid://gb4ud47vql1m" path="res://player.tscn" id="1_o6mkr"]
+[ext_resource type="PackedScene" uid="uid://de5ddrgoj3kre" path="res://Level/Opponent/Opponent.tscn" id="2_qmtf6"]
+[ext_resource type="PackedScene" uid="uid://cbj610hq5a7j" path="res://Level/Ball/ball.tscn" id="3_uawph"]
+[ext_resource type="PackedScene" uid="uid://bcp3o83d0cq0l" path="res://high_portal_frame.tscn" id="5_iincs"]
+[ext_resource type="PackedScene" uid="uid://b3repuwqu5m0d" path="res://low_portal_frame.tscn" id="5_nk1il"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_o6mkr"]
+size = Vector2(1280, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_iincs"]
+size = Vector2(107, 717)
+
+[node name="Level" type="Node"]
+script = ExtResource("1_52x1o")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.101205334, 0.098941915, 0.18495247, 1)
+
+[node name="Player" parent="." instance=ExtResource("1_o6mkr")]
+
+[node name="Wall" type="StaticBody2D" parent="."]
+
+[node name="WallTop" type="CollisionShape2D" parent="Wall"]
+position = Vector2(640, -10)
+shape = SubResource("RectangleShape2D_o6mkr")
+
+[node name="WallBottom2" type="CollisionShape2D" parent="Wall"]
+position = Vector2(640, 730)
+shape = SubResource("RectangleShape2D_o6mkr")
+
+[node name="Opponent" parent="." instance=ExtResource("2_qmtf6")]
+
+[node name="Ball" parent="." instance=ExtResource("3_uawph")]
+
+[node name="LowPortalFrame" parent="." instance=ExtResource("5_nk1il")]
+
+[node name="HighPortalFrame" parent="." instance=ExtResource("5_iincs")]
+
+[node name="LeftWall" type="Area2D" parent="."]
+position = Vector2(-35, 239)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LeftWall"]
+position = Vector2(-19.5, 120.5)
+shape = SubResource("RectangleShape2D_iincs")
+
+[node name="RightWall" type="Area2D" parent="."]
+position = Vector2(-70, 478)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RightWall"]
+position = Vector2(1406, -119)
+shape = SubResource("RectangleShape2D_iincs")
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 2.0
+one_shot = true
+
+[node name="PlayerScore" type="Label" parent="."]
+offset_left = -200.0
+offset_right = 1080.0
+offset_bottom = 716.0
+theme_override_font_sizes/font_size = 50
+text = "text"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="OpponentScore" type="Label" parent="."]
+offset_left = 200.0
+offset_right = 1480.0
+offset_bottom = 716.0
+theme_override_font_sizes/font_size = 50
+text = "text"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="body_entered" from="LeftWall" to="." method="_on_left_wall_body_entered"]
+[connection signal="body_entered" from="RightWall" to="." method="_on_right_wall_body_entered"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

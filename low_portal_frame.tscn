@@ -1,0 +1,94 @@
+[gd_scene load_steps=10 format=3 uid="uid://b3repuwqu5m0d"]
+
+[ext_resource type="Script" uid="uid://drwhvfe5gf2os" path="res://low_portal_frame.gd" id="1_va8ha"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_l1gxs"]
+size = Vector2(11400000, 20)
+
+[sub_resource type="QuadMesh" id="QuadMesh_va8ha"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_dflcv"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_pkhba"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_x2o1e"]
+size = Vector2(0.10000077, 3.08)
+
+[sub_resource type="QuadMesh" id="QuadMesh_4uyx8"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_e5402"]
+size = Vector2(6, 153.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_va8ha"]
+size = Vector2(1.625, 156)
+
+[node name="LowPortalFrame" type="Node2D"]
+script = ExtResource("1_va8ha")
+
+[node name="Platform" type="StaticBody2D" parent="."]
+position = Vector2(1284, 718)
+rotation = 3.1415927
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platform"]
+position = Vector2(641, 164)
+rotation = 3.1415927
+scale = Vector2(1e-05, 1)
+shape = SubResource("RectangleShape2D_l1gxs")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="Platform"]
+modulate = Color(0.32156864, 0.32156864, 0.32156864, 1)
+position = Vector2(641, 164)
+rotation = 3.1415927
+scale = Vector2(116.000046, 21.999996)
+mesh = SubResource("QuadMesh_va8ha")
+
+[node name="CoveringMesh" type="MeshInstance2D" parent="Platform"]
+visible = false
+modulate = Color(0.32059324, 0.32059324, 0.32059324, 1)
+z_index = 5
+position = Vector2(640.1583, 78.22061)
+rotation = 3.1415927
+scale = Vector2(-75.81891, 156.44121)
+mesh = SubResource("QuadMesh_dflcv")
+
+[node name="LowPortalBlue" type="Area2D" parent="."]
+position = Vector2(1284, 718)
+rotation = 3.1415927
+scale = Vector2(50, 50)
+
+[node name="TransparentMesh" type="MeshInstance2D" parent="LowPortalBlue"]
+modulate = Color(0.1937157, 0.14908397, 0.4615062, 0.45882353)
+position = Vector2(13.53, 1.53)
+rotation = 3.1415927
+scale = Vector2(1.4199998, 3.1)
+mesh = SubResource("QuadMesh_pkhba")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LowPortalBlue"]
+position = Vector2(12.900001, 1.5199988)
+rotation = -3.1415925
+shape = SubResource("RectangleShape2D_x2o1e")
+
+[node name="LowPortallRed" type="Area2D" parent="."]
+position = Vector2(1284, 718)
+rotation = 3.1415927
+
+[node name="TransparentMesh" type="MeshInstance2D" parent="LowPortallRed"]
+modulate = Color(0.80784315, 0.16470589, 0.15686275, 0.4745098)
+position = Vector2(604, 77)
+rotation = 3.1415927
+scale = Vector2(72.25007, 153.24998)
+mesh = SubResource("QuadMesh_4uyx8")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LowPortallRed"]
+position = Vector2(635, 75.99994)
+rotation = -3.1415925
+shape = SubResource("RectangleShape2D_e5402")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(644, 641)
+shape = SubResource("RectangleShape2D_va8ha")
+
+[connection signal="body_entered" from="LowPortalBlue" to="." method="_on_low_portal_blue_body_entered"]
+[connection signal="body_entered" from="LowPortallRed" to="." method="_on_low_portall_red_body_entered"]
